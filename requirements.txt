@@ -1,0 +1,14 @@
+# Long-cycle Event-driven Multiplayer Strategy Game
+# Core engine has no external dependencies (pure Python 3.10+)
+# Below are optional dependencies for future expansion
+
+# For AI event generation (optional)
+# openai>=1.0.0
+
+# For web API server (optional)
+# fastapi>=0.104.0
+# uvicorn>=0.24.0
+
+# For data persistence (optional)
+# sqlalchemy>=2.0.0
+# redis>=5.0.0
