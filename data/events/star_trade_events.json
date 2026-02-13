@@ -1,0 +1,213 @@
+{
+  "events": [
+    {
+      "id": "border_skirmish",
+      "title": "边境冲突",
+      "description": "第七舰队与虫族侦察部队在外围星域发生交火。局势骤然紧张，军方已进入二级战备。",
+      "category": "military",
+      "effects": {
+        "tension_level": {"change": 20},
+        "military_materials": {"demand_modifier": 1.4},
+        "luxury_goods": {"demand_modifier": 0.7},
+        "civilian_supplies": {"demand_modifier": 1.1}
+      },
+      "collective_challenge": {
+        "description": "空间站需要军工原料加固防御",
+        "resource": "military_materials",
+        "threshold": 30,
+        "failure_penalty": -10
+      },
+      "tags": ["war", "early"],
+      "weight": 1.5
+    },
+    {
+      "id": "peace_summit",
+      "title": "和平峰会",
+      "description": "银河联邦与虫族代表同意在中立区举行和平会谈。市场对和平前景谨慎乐观。",
+      "category": "social",
+      "effects": {
+        "tension_level": {"change": -25},
+        "luxury_goods": {"demand_modifier": 1.5},
+        "military_materials": {"demand_modifier": 0.6},
+        "intelligence": {"demand_modifier": 0.8}
+      },
+      "tags": ["peace"],
+      "weight": 1.0
+    },
+    {
+      "id": "refugee_wave",
+      "title": "难民潮",
+      "description": "数万名来自边境星系的难民涌入空间站，民生物资需求激增。人道主义危机正在酝酿。",
+      "category": "social",
+      "effects": {
+        "civilian_supplies": {"demand_modifier": 2.0},
+        "luxury_goods": {"demand_modifier": 0.5},
+        "tension_level": {"change": 10}
+      },
+      "collective_challenge": {
+        "description": "需要民生物资安置难民，否则暴乱",
+        "resource": "civilian_supplies",
+        "threshold": 40,
+        "failure_penalty": -15
+      },
+      "tags": ["humanitarian"],
+      "weight": 1.2
+    },
+    {
+      "id": "tech_breakthrough",
+      "title": "科技突破",
+      "description": "联邦科学院宣布在量子通讯领域取得重大突破，相关科技组件需求暴涨。",
+      "category": "tech",
+      "effects": {
+        "tech_components": {"demand_modifier": 1.8},
+        "intelligence": {"demand_modifier": 1.3},
+        "tension_level": {"change": 5}
+      },
+      "tags": ["tech", "positive"],
+      "weight": 1.0
+    },
+    {
+      "id": "pirate_raid",
+      "title": "海盗袭击",
+      "description": "一支海盗舰队突袭了空间站附近的贸易航线。多艘货船被劫，供应链受到冲击。",
+      "category": "military",
+      "effects": {
+        "military_materials": {"demand_modifier": 1.2},
+        "civilian_supplies": {"demand_modifier": 1.3},
+        "intelligence": {"demand_modifier": 1.5},
+        "tension_level": {"change": 15}
+      },
+      "collective_challenge": {
+        "description": "需要军工原料修复防御系统",
+        "resource": "military_materials",
+        "threshold": 20,
+        "failure_penalty": -8
+      },
+      "tags": ["military", "pirate"],
+      "weight": 1.3
+    },
+    {
+      "id": "trade_festival",
+      "title": "星际贸易节",
+      "description": "一年一度的星际贸易节开幕！各星系商人齐聚，交易量翻倍，奢侈品市场火爆。",
+      "category": "economic",
+      "effects": {
+        "luxury_goods": {"demand_modifier": 2.0},
+        "tech_components": {"demand_modifier": 1.2},
+        "tension_level": {"change": -10}
+      },
+      "tags": ["economic", "positive"],
+      "weight": 0.8
+    },
+    {
+      "id": "plague_outbreak",
+      "title": "太空瘟疫",
+      "description": "一种未知病毒在空间站蔓延。医疗舱超负荷运转，民生物资告急。",
+      "category": "natural",
+      "effects": {
+        "civilian_supplies": {"demand_modifier": 2.5},
+        "luxury_goods": {"demand_modifier": 0.3},
+        "tech_components": {"demand_modifier": 1.2},
+        "tension_level": {"change": 15}
+      },
+      "collective_challenge": {
+        "description": "需要民生物资控制疫情",
+        "resource": "civilian_supplies",
+        "threshold": 50,
+        "failure_penalty": -20
+      },
+      "tags": ["natural", "crisis"],
+      "weight": 0.9
+    },
+    {
+      "id": "full_scale_war",
+      "title": "全面战争爆发",
+      "description": "谈判破裂！虫族大举入侵！所有军事力量进入最高战备状态。这将是一场决定文明存亡的战争。",
+      "category": "military",
+      "effects": {
+        "tension_level": {"set": 95},
+        "military_materials": {"demand_modifier": 3.0},
+        "luxury_goods": {"demand_modifier": 0.2},
+        "civilian_supplies": {"demand_modifier": 1.5},
+        "intelligence": {"demand_modifier": 2.0}
+      },
+      "collective_challenge": {
+        "description": "空间站面临虫族攻击，需要大量军工原料",
+        "resource": "military_materials",
+        "threshold": 80,
+        "failure_penalty": -30
+      },
+      "tags": ["war", "critical"],
+      "weight": 0.5
+    },
+    {
+      "id": "golden_age",
+      "title": "黄金时代",
+      "description": "银河联邦进入了罕见的繁荣期。贸易畅通无阻，科技飞速发展，市民安居乐业。",
+      "category": "economic",
+      "effects": {
+        "tension_level": {"set": 15},
+        "luxury_goods": {"demand_modifier": 1.8},
+        "tech_components": {"demand_modifier": 1.5},
+        "military_materials": {"demand_modifier": 0.5},
+        "civilian_supplies": {"demand_modifier": 0.8}
+      },
+      "tags": ["peace", "positive"],
+      "weight": 0.6
+    },
+    {
+      "id": "spy_scandal",
+      "title": "间谍丑闻",
+      "description": "联邦情报局内部爆出重大间谍事件。信任危机蔓延，情报市场动荡。",
+      "category": "social",
+      "effects": {
+        "intelligence": {"demand_modifier": 2.5},
+        "tension_level": {"change": 20},
+        "tech_components": {"demand_modifier": 1.3}
+      },
+      "tags": ["espionage"],
+      "weight": 0.8
+    },
+    {
+      "id": "resource_discovery",
+      "title": "稀有矿脉发现",
+      "description": "探矿队在附近小行星带发现了丰富的稀有矿脉！奢侈品原料供应大增。",
+      "category": "economic",
+      "effects": {
+        "luxury_goods": {"demand_modifier": 0.6, "supply_boost": 50},
+        "tech_components": {"demand_modifier": 1.1},
+        "tension_level": {"change": -5}
+      },
+      "tags": ["economic", "discovery"],
+      "weight": 0.7
+    },
+    {
+      "id": "arms_embargo",
+      "title": "军火禁运",
+      "description": "银河联邦议会通过军火禁运法案，军工原料贸易受到严格限制。",
+      "category": "social",
+      "effects": {
+        "military_materials": {"demand_modifier": 0.4, "trade_restricted": true},
+        "tension_level": {"change": -15},
+        "luxury_goods": {"demand_modifier": 1.2}
+      },
+      "tags": ["political", "restriction"],
+      "weight": 0.7
+    }
+  ],
+  "chains": [
+    {
+      "id": "war_chain",
+      "root": "border_skirmish",
+      "transitions": [
+        {"from": "border_skirmish", "to": "full_scale_war", "probability": 0.3},
+        {"from": "border_skirmish", "to": "peace_summit", "probability": 0.35},
+        {"from": "border_skirmish", "to": "spy_scandal", "probability": 0.35},
+        {"from": "full_scale_war", "to": "golden_age", "probability": 0.4},
+        {"from": "full_scale_war", "to": "refugee_wave", "probability": 0.6},
+        {"from": "peace_summit", "to": "trade_festival", "probability": 0.5},
+        {"from": "peace_summit", "to": "golden_age", "probability": 0.5}
+      ]
+    }
+  ]
+}
